@@ -49,11 +49,11 @@ monitor_add() {
     bspc desktop "$desktop" --to-monitor "$EXTERNAL_MONITOR"
   done
 
-  # Remove default desktop created by bspwm
-  bspc desktop Desktop --remove
-
   # reorder monitors
   bspc wm -O "$INTERNAL_MONITOR" "$EXTERNAL_MONITOR"
+
+  # Remove default desktop created by bspwm
+  bspc desktop Desktop --remove
 }
 
 monitor_remove() {
@@ -61,9 +61,12 @@ monitor_remove() {
   bspc monitor "${EXTERNAL_MONITOR}" -a Desktop
 
   # Move all desktops except the last default desktop to internal monitor
-  for desktop in $(bspc query -D -m "${EXTERNAL_MONITOR}");	do
+  for desktop in $(bspc query -D --names -m "${EXTERNAL_MONITOR}" | grep -v Desktop);	do
     bspc desktop "$desktop" --to-monitor "${INTERNAL_MONITOR}"
   done
+
+  bspc wm -O "${INTERNAL_MONITOR}"
+  bspc monitor -r "$EXTERNAL_MONITOR"
 
   # delete default desktops
   bspc desktop Desktop --remove
@@ -71,23 +74,6 @@ monitor_remove() {
   # reorder desktops
   bspc monitor "$INTERNAL_MONITOR" -o 1 2 3 4 5 6 7 8 9 10
 }
-
-#setup background
-feh --bg-scale ~/Pictures/Wales.jpg
-
-_run picom --backend glx
-
-# Kill and relaunch polybar
-killall -q polybar
-while pgrep -u $UID -x polybar > /dev/null; do sleep 2; done
-if [[ $(xrandr -q | grep -w "${EXTERNAL_MONITOR} connected") ]]; then
-  polybar --reload primary -c ~/.config/polybar/config.ini </dev/null >/var/tmp/polybar-primary.log 2>&1 200>&- &
-  polybar --reload secondary -c ~/.config/polybar/config.ini </dev/null >/var/tmp/polybar-secondary.log 2>&1 200>&- &
-else
-  polybar --reload primary -c ~/.config/polybar/config.ini </dev/null >/var/tmp/polybar-primary.log 2>&1 200>&- &
-fi
-
-
 
 if [[ $(xrandr -q | grep -w "${EXTERNAL_MONITOR} connected") ]]; then
 
@@ -107,7 +93,7 @@ if [[ $(xrandr -q | grep -w "${EXTERNAL_MONITOR} connected") ]]; then
 	fi
 
   # set xrandr rules for docked setup
-  xrandr --output "${INTERNAL_MONITOR}" --mode 1920x1080 --rotate normal --output "${EXTERNAL_MONITOR}" --primary --mode $res --rotate normal --left-of "${INTERNAL_MONITOR}"
+  xrandr --output "${INTERNAL_MONITOR}" --mode 1920x1080 --rotate inverted --output "${EXTERNAL_MONITOR}" --primary --mode $res --rotate normal --left-of "${INTERNAL_MONITOR}"
   if [[ $(bspc query -D -m "${EXTERNAL_MONITOR}" | wc -l) -ne 5 ]]; then
     monitor_add
   fi
@@ -118,7 +104,24 @@ else
   if [[ $(bspc query -D -m "${INTERNAL_MONITOR}" | wc -l) -ne 10 ]]; then
     monitor_remove
   fi
+  bspc wm -O "${INTERNAL_MONITOR}"
 fi
+
+#setup background
+feh --bg-scale ~/Pictures/Wales.jpg
+
+_run picom --backend glx
+
+# Kill and relaunch polybar
+killall -q polybar
+while pgrep -u $UID -x polybar > /dev/null; do sleep 2; done
+if [[ $(xrandr -q | grep -w "${EXTERNAL_MONITOR} connected") ]]; then
+  polybar --reload primary -c ~/.config/polybar/config.ini </dev/null >/var/tmp/polybar-primary.log 2>&1 200>&- &
+  polybar --reload secondary -c ~/.config/polybar/config.ini </dev/null >/var/tmp/polybar-secondary.log 2>&1 200>&- &
+else
+  polybar --reload primary -c ~/.config/polybar/config.ini </dev/null >/var/tmp/polybar-primary.log 2>&1 200>&- &
+fi
+
 
 ##turn off screen timeout
 xset -dpms s off
@@ -136,4 +139,4 @@ xscreensaver --no-splash &
 xinput map-to-output 'ELAN2097:00 04F3:2502' eDP1
 
 # increase contrast and brightness
-xrandr --output $INTERNAL_MONITOR --brightness 1.1 --gamma 0.90
+xrandr --output $INTERNAL_MONITOR --brightness 1.0 --gamma 0.90
