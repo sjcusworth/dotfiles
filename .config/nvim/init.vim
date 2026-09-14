@@ -2,6 +2,7 @@ call plug#begin()
 
 Plug 'preservim/nerdtree'
 
+Plug 'Bekaboo/dropbar.nvim'
 
 Plug 'hrsh7th/nvim-cmp'
 Plug 'hrsh7th/cmp-nvim-lsp'
