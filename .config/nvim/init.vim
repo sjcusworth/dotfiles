@@ -112,8 +112,8 @@ autocmd BufWritePre *.py :call TrimWhiteSpace()
 " See for Zotero setup: https://github.com/odkr/pandoc-zotxt.lua?tab=readme-ov-file
 let g:knap_settings = {
     \ "mdoutputext": "pdf", 
-	\ "mdtopdf": "pandoc --pdf-engine=xelatex -L pandoc-zotxt.lua -C %docroot% -o %outputfile%",
-	\ "mdtopdfviewerlaunch": "sioyek %outputfile%",
+	\ "mdtopdf": "pandoc --pdf-engine=xelatex --from markdown+grid_tables -C %docroot% -o %outputfile%",
+	\ "mdtopdfviewerlaunch": "okular %outputfile%",
 	\ "mdtopdfviewerrefresh": "none",
 \ }
 
