@@ -17,7 +17,7 @@ Plug 'lewis6991/gitsigns.nvim'
 Plug 'dense-analysis/ale' "linting (syntax checking and semantic errors)
 
 "Colourscheme
-Plug '~/.config/nvim/plugged/dracula'
+Plug 'dracula/vim', { 'as': 'dracula' }
 " Plug arcticicestudio/nord-vim " If no gui colours
 " Plug 'xero/evangelion.nvim', {'branch': 'vim'}
 
