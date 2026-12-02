@@ -2,8 +2,8 @@
 
 pgrep -x sxhkd > /dev/null || sxhkd &
 
-INTERNAL_MONITOR="eDP1"
-EXTERNAL_MONITOR="DP1"
+INTERNAL_MONITOR="eDP-1"
+EXTERNAL_MONITOR="DP-1"
 # on first load setup default workspaces
 if [[ "$1" = 0 ]]; then
   if [[ $(xrandr -q | grep -w "${EXTERNAL_MONITOR} connected") ]]; then
@@ -136,7 +136,7 @@ xscreensaver --no-splash &
 #bspc rule -a kitty desktop=^10 state=tiled follow=true
 
 # calibrate touchscreen to only the laptop screen
-xinput map-to-output 'ELAN2097:00 04F3:2502' eDP1
+xinput map-to-output 'ELAN2097:00 04F3:2502' eDP-1
 
 # increase contrast and brightness
 xrandr --output $INTERNAL_MONITOR --brightness 1.0 --gamma 0.90
