@@ -93,14 +93,14 @@ if [[ $(xrandr -q | grep -w "${EXTERNAL_MONITOR} connected") ]]; then
 	fi
 
   # set xrandr rules for docked setup
-  xrandr --output "${INTERNAL_MONITOR}" --mode 1920x1080 --rotate inverted --output "${EXTERNAL_MONITOR}" --primary --mode $res --rotate normal --left-of "${INTERNAL_MONITOR}"
+  xrandr --output "${INTERNAL_MONITOR}" --mode 1600x900 --rotate normal --output "${EXTERNAL_MONITOR}" --primary --mode $res --rotate normal --left-of "${INTERNAL_MONITOR}"
   if [[ $(bspc query -D -m "${EXTERNAL_MONITOR}" | wc -l) -ne 5 ]]; then
     monitor_add
   fi
   bspc wm -O "${INTERNAL_MONITOR}" "${EXTERNAL_MONITOR}"
 else
   # set xrandr rules for mobile setup
-  xrandr --output "${INTERNAL_MONITOR}" --primary --mode 1920x1080 --rotate normal --output "${EXTERNAL_MONITOR}" --off
+  xrandr --output "${INTERNAL_MONITOR}" --primary --mode 1600x900 --rotate normal --output "${EXTERNAL_MONITOR}" --off
   if [[ $(bspc query -D -m "${INTERNAL_MONITOR}" | wc -l) -ne 10 ]]; then
     monitor_remove
   fi
